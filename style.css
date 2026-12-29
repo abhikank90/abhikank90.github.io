@@ -1,0 +1,212 @@
+:root {
+  --bg: #121318;
+  --ink: #e6e2d8;
+  --head: #f6f0e2;
+  --soft: #a09ba6;
+  --acc: #e0b25a;
+  --panel: rgba(18, 19, 24, 0.84);
+  --line: rgba(224, 178, 90, 0.18);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16.5px/1.6 "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+a { color: var(--acc); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+
+/* The engraving: fixed on the right, fading into the page on its left side. */
+.art {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(68vw, 1000px);
+  z-index: -1;
+  pointer-events: none;
+}
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+}
+
+.wrap { max-width: 1100px; margin: 0 0 0 calc(max(0px, (100vw - 1100px) * 0.375) + 1.75vw); padding: 0 24px; }
+
+/* Opening screen */
+.hero {
+  min-height: 83vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 560px;
+  padding: 56px 0 40px;
+}
+
+.photo {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 26px;
+  flex: none;
+}
+.photo.placeholder {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--acc);
+  color: var(--acc);
+  font-family: "IM Fell English", Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  letter-spacing: .04em;
+  background: rgba(18, 19, 24, .6);
+}
+
+h1 {
+  font-family: "IM Fell English", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(38px, 6vw, 62px);
+  line-height: 1.06;
+  letter-spacing: .01em;
+  color: var(--head);
+  margin: 0 0 16px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+}
+
+.lede { margin: 0 0 26px; font-size: 18px; color: var(--ink); max-width: 46ch; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; width: max-content; max-width: calc(100vw - 48px); }
+.actions .btn { min-height: 38px; padding: 0 13px; font-size: 14px; gap: 6px; }
+.actions .btn svg { width: 16px; height: 16px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--acc);
+  border-radius: 999px;
+  background: rgba(18, 19, 24, .55);
+  color: var(--acc);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.btn:hover { background: rgba(224, 178, 90, .12); text-decoration: none; }
+.btn svg { width: 18px; height: 18px; }
+.btn.solid { background: var(--acc); color: #1a1710; border-color: var(--acc); }
+.btn.quiet { border-color: transparent; color: var(--soft); background: transparent; }
+
+.jump { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; }
+.jump a { color: var(--soft); white-space: nowrap; }
+.jump a:hover { color: var(--acc); }
+
+/* Sections */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 34px 38px 30px;
+  margin-bottom: 28px;
+  max-width: 860px;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+h2 {
+  font-family: "IM Fell English", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 27px;
+  letter-spacing: .02em;
+  color: var(--head);
+  margin: 0 0 22px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 4px 22px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
+.row:first-of-type { border-top: 0; padding-top: 0; }
+
+.when { color: var(--soft); font-size: 14.5px; padding-top: 2px; white-space: nowrap; }
+
+.title { margin: 0; color: var(--head); }
+.title + .title { margin-top: 4px; }
+.tag { color: var(--soft); }
+.org { color: #9cc4ee; font-weight: 600; letter-spacing: .01em; }
+.desc { margin: 4px 0 0; max-width: 70ch; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 0; font-size: 15px; }
+
+.intro { margin: 0 0 22px; max-width: 72ch; font-size: 17px; }
+
+.clients { margin: 6px 0 0; padding: 0; list-style: none; }
+.clients li { margin: 4px 0; max-width: 72ch; }
+.clients b { color: var(--acc); font-weight: 500; }
+
+.note { margin: 14px 0 0; color: var(--soft); font-size: 15px; }
+
+.foot { padding: 20px 0 48px; color: var(--soft); font-size: 14.5px; }
+.foot .links { margin-bottom: 8px; }
+.credit { margin: 0; }
+
+/* Contact box */
+dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #17181e;
+  color: var(--ink);
+}
+dialog::backdrop { background: rgba(6, 7, 10, .72); }
+dialog form { padding: 26px 26px 20px; display: grid; gap: 6px; }
+dialog h2 { margin-bottom: 10px; font-size: 19px; }
+label { font-size: 14px; color: var(--soft); margin-top: 6px; }
+input, textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: #0f1014;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+textarea { resize: vertical; }
+.status { min-height: 1.4em; margin: 8px 0 0; font-size: 14.5px; color: var(--acc); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+/* Phones and narrow windows: the engraving sits at the top, everything stacks. */
+@media (max-width: 760px) {
+  .art { inset: 0 0 auto 0; width: 100%; height: 78vh; position: absolute; }
+  .art img {
+    object-position: 50% 38%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  }
+  .wrap { margin: 0 auto; }
+  .hero { min-height: 0; padding: 40vh 0 30px; }
+  .hero > * { position: relative; }
+  .lede { font-size: 17px; }
+  .panel { padding: 24px 20px 20px; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .when { white-space: normal; }
+}
