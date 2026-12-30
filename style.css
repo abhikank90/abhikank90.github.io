@@ -206,3 +206,32 @@ textarea { resize: vertical; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .when { white-space: normal; }
 }
+
+/* Hover previews, shown beside the text like worrydream.com's */
+.peek {
+  position: fixed;
+  z-index: 5;
+  width: 340px;
+  padding: 14px 16px 12px;
+  background: rgba(10, 12, 20, .94);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--acc);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .12s ease, transform .12s ease;
+}
+.peek.on { opacity: 1; transform: none; }
+.peek p { margin: 0; }
+.badge { display: inline-block; margin: -10px 4px -10px 12px; vertical-align: middle; line-height: 0; }
+.badge img { height: 60px; width: auto; display: block; }
+.badge:hover, .badge:focus-visible { background: none; }
+.peek-img { display: block; width: 100%; height: auto; margin: 0 0 12px; border: 1px solid var(--line); background: #fff; }
+.peek-img[hidden] { display: none; }
+.peek-kind { color: var(--acc); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px !important; }
+.peek-title { color: var(--head); font-size: 15.5px; line-height: 1.35; }
+.peek-note { color: var(--ink); font-size: 14px; line-height: 1.45; margin-top: 6px !important; }
+.peek-host { color: var(--soft); font-size: 13px; margin-top: 8px !important; word-break: break-all; }
+a[data-preview]:hover, a[data-preview]:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: none), (pointer: coarse) { .peek { display: none; } }
